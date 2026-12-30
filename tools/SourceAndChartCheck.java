@@ -24,6 +24,10 @@ public class SourceAndChartCheck {
         require(verify.invoke(null, "Hospitalization", "%", "50", "", "", "x", "pmid:42", quote, List.of(p)) == null, "Invented number is rejected");
         require(verify.invoke(null, "Hospitalization", "%", "8.3", "", "", "x", "pmid:42", "Admissions were 8.3% in a quote nobody wrote.", List.of(p)) == null, "Invented quote is rejected");
         require(verify.invoke(null, "Hospitalization", "%", "8.3", "", "", "x", "10.9999/none", quote, List.of(p)) == null, "Unknown source is rejected");
+        Paper range = new Paper("Dashes", "A", "2020", "10.1/d");
+        range.setAbstractText("Weight fell by 2\u20136 kg over twelve weeks.");
+        require(verify.invoke(null, "Weight", "%", "6", "", "", "x", "10.1/d", "Weight fell by 2-6 kg over twelve weeks.", List.of(range)) != null, "A retyped dash still matches");
+
         System.out.println("PASS: citation keys, PubMed parsing, chart numbers must appear in their quote");
     }
     static void require(boolean ok, String what) { if (!ok) throw new AssertionError(what); }

@@ -46,13 +46,13 @@ public final class AiProvider {
         if(c==null)throw new AiException("no AI model configured");
         if(!c.problem().isBlank())throw new AiException(c.problem());
         List<String> models=new ArrayList<>();models.add(c.model());models.addAll(c.fallbacks());
-        String reason="no response";boolean jsonObjectOnly=false;
+        String reason="no response";boolean jsonObjectOnly=false;int limit=maxTokens;
         for(String model:models){
             for(int attempt=0;attempt<2;attempt++){
                 if(c.gemini())GUARD.before();
                 try{
                     Map<String,Object> body=new LinkedHashMap<>();
-                    body.put("model",model);body.put("temperature",0);body.put("max_tokens",maxTokens);
+                    body.put("model",model);body.put("temperature",0);body.put("max_tokens",limit);
                     body.put("messages",List.of(Map.of("role","system","content",system),Map.of("role","user","content",user)));
                     if(schema!=null)body.put("response_format",jsonObjectOnly?Map.of("type","json_object"):Map.of("type","json_schema","json_schema",Map.of("name",schemaName,"strict",true,"schema",schema)));
                     if(c.name().equals("OpenRouter"))body.put("reasoning",Map.of("enabled",false));
@@ -63,6 +63,8 @@ public final class AiProvider {
                     if(c.name().equals("OpenRouter"))request.header("X-Title","EvidenceLab Research");
                     JsonNode root=MAPPER.readTree(request.body(body).retrieve().body(String.class));
                     if(c.gemini()){JsonNode usage=root.path("usage");long in=usage.path("prompt_tokens").asLong(),total=usage.path("total_tokens").asLong();GUARD.record(in,Math.max(0,total-in));}
+                    // A cut-off answer is half a JSON document: ask again with more room.
+                    if(root.path("choices").path(0).path("finish_reason").asText("").equals("length")){reason=model+" answer was cut off at "+limit+" tokens";LOG.log(System.Logger.Level.WARNING,reason+" for "+(schemaName==null?"text":schemaName));limit*=2;continue;}
                     String text=root.path("choices").path(0).path("message").path("content").asText("");
                     if(!text.isBlank())return text;
                     reason=model+" returned an empty answer";break;

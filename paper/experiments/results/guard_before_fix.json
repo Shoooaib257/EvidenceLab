@@ -1,0 +1,54 @@
+{
+  "Q|harmless|Original quote" : {
+    "tested" : 125,
+    "accepted" : 125
+  },
+  "Q|harmless|Upper case, doubled spaces" : {
+    "tested" : 125,
+    "accepted" : 125
+  },
+  "Q|harmful|One word replaced" : {
+    "tested" : 125,
+    "accepted" : 0
+  },
+  "Q|harmful|One word deleted" : {
+    "tested" : 125,
+    "accepted" : 0
+  },
+  "Q|harmful|“not” inserted" : {
+    "tested" : 125,
+    "accepted" : 0
+  },
+  "Q|harmful|Quote credited to another paper" : {
+    "tested" : 125,
+    "accepted" : 0
+  },
+  "Q|harmless|Hyphen or dash glyph changed" : {
+    "tested" : 72,
+    "accepted" : 0
+  },
+  "Q|harmful|One digit changed" : {
+    "tested" : 59,
+    "accepted" : 0
+  },
+  "C|harmless|Original point" : {
+    "tested" : 6,
+    "accepted" : 6
+  },
+  "C|harmful|Value digit changed" : {
+    "tested" : 6,
+    "accepted" : 0
+  },
+  "C|harmful|Value multiplied by ten" : {
+    "tested" : 6,
+    "accepted" : 0
+  },
+  "C|harmful|Interval bounds swapped" : {
+    "tested" : 4,
+    "accepted" : 0
+  },
+  "C|harmful|Credited to another paper" : {
+    "tested" : 6,
+    "accepted" : 0
+  }
+}

@@ -185,7 +185,7 @@ public class ResearchRun {
                 s.decisions = usedDecisions;
                 s.sources = copy(kept);
             });
-            step(id, "screen", "done", kept.size() + " sources included");
+            step(id, "screen", "done", kept.size() + " sources included" + (usedCriteria.isEmpty() ? ", criteria not applied" : ""));
 
             step(id, "extract", "running", "Capturing key metrics and findings from every paper");
             List<RunReport.Column> columns = kept.isEmpty() ? List.of() : structured ? extraction.structuredColumns(question, owner.userColumns) : extraction.columns(question);

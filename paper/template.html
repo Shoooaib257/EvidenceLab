@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>@@TITLE@@</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font:10pt/12pt "Times New Roman",Times,serif;color:#000;-webkit-print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:19mm 14.3mm 0;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.body{height:235mm}
+.top{display:flow-root}
+.cols{display:flex;gap:4.2mm}
+.col{width:calc((181.4mm - 4.2mm)/2);display:flow-root;overflow:hidden}
+#src{position:absolute;left:0;top:0;width:88.6mm;visibility:hidden}
+p{margin:0;text-align:justify;text-indent:1em;hyphens:auto}
+p.cont,p.flush{text-indent:0} .cut{text-align-last:justify}
+h1{font:24pt/28pt "Times New Roman",Times,serif;text-align:center;margin:0 0 12pt}
+.authors{display:flex;justify-content:center;gap:42pt;text-align:center;margin:0 0 26pt;font-size:10pt;line-height:12pt}
+.authors b{font-weight:normal;font-size:11pt}
+h2{font:10pt/12pt "Times New Roman",Times,serif;font-variant:small-caps;text-align:center;margin:0;padding:9pt 0 4pt}
+h3{font:italic 10pt/12pt "Times New Roman",Times,serif;margin:0;padding:7pt 0 3pt}
+.abs{font-weight:bold;font-size:9pt;line-height:10.4pt}
+.eq{display:flex;align-items:center;padding:5pt 0;min-height:22pt}.eq math{flex:1;font-size:10pt}
+math{font-family:"STIX Two Math",math}
+.li{padding-left:14pt;text-indent:-12pt;text-align:justify;hyphens:auto}.li.cont{text-indent:0}
+.li>.n{display:inline-block;width:12pt;text-indent:0}
+.ref{font-size:8pt;line-height:9.4pt;padding-left:18pt;text-indent:-18pt;text-align:justify}.ref.cont{text-indent:0}
+.ref>.n{display:inline-block;width:18pt;text-indent:0}
+.ref,.u{overflow-wrap:anywhere}
+.f{padding:4pt 0 11pt;text-align:center}.top .f{padding-top:0}
+.f svg,.f img{display:block;margin:0 auto;max-width:100%}
+.cap{font-size:8pt;line-height:9.6pt;padding-top:5pt;text-align:justify}.cap.c{text-align:center}
+.tcap{font-size:8pt;line-height:9.6pt;padding-bottom:4pt}.tcap span{font-variant:small-caps;display:block}
+table{border-collapse:collapse;width:100%;font-size:8pt;line-height:9.4pt;text-align:left;border-top:.8pt solid;border-bottom:.8pt solid}
+th{border-bottom:.5pt solid;padding:2.5pt 3pt;vertical-align:bottom}td{padding:1.3pt 3pt;vertical-align:top}
+tr:first-child>td{padding-top:3pt}tr:last-child>td{padding-bottom:3pt}
+.r{text-align:right}
+.note{font-size:7.5pt;line-height:9pt;text-align:left;padding-top:3pt}
+.alg{text-align:left;border-top:.8pt solid;border-bottom:.8pt solid;font-size:9pt;line-height:10.8pt;padding-bottom:3pt}
+.alg .h{border-bottom:.5pt solid;padding:2pt 0;margin-bottom:2pt}
+.alg div.s{padding-left:18pt;text-indent:-18pt}.alg .s i.k{display:inline-block;width:18pt;text-indent:0;font-style:normal}
+.alg .i1 i.k{width:30pt}.alg .i2 i.k{width:42pt}.alg div.i1{padding-left:30pt;text-indent:-30pt}.alg div.i2{padding-left:42pt;text-indent:-42pt}
+code{font-family:"Courier New",monospace;font-size:8.6pt;hyphens:none}
+</style></head><body>
+<div id="src">
+@@BODY@@
+</div>
+<div id="out"></div>
+<script>
+const src=document.getElementById('src'),out=document.getElementById('out');
+const blocks=[...src.children].map(e=>e.cloneNode(true));
+const PT=96/72,EPS=.6;
+function build(lastPage,lastH){
+  out.innerHTML='';let page,col,ci,H,wide=[],cols=[],n=0;
+  const bottom=e=>e.getBoundingClientRect().bottom;
+  const used=()=>col.lastElementChild?bottom(col.lastElementChild)-col.getBoundingClientRect().top:0;
+  const over=()=>used()>H+EPS;
+  function newPage(){
+    page=document.createElement('div');page.className='page';page.innerHTML='<div class="body"><div class="top"></div><div class="cols"><div class="col"></div><div class="col"></div></div></div>';
+    out.append(page);n++;const top=page.querySelector('.top'),B=page.querySelector('.body').clientHeight;
+    if(n==1)blocks.filter(b=>b.classList.contains('span')).forEach(b=>top.append(b.cloneNode(true)));
+    else while(wide.length){top.append(wide[0]);if(top.offsetHeight>B*.72&&top.children.length>1){wide[0].remove();break}wide.shift()}
+    H=B-top.offsetHeight;if(n==lastPage)H=Math.min(H,lastH);
+    page.querySelectorAll('.col').forEach(c=>c.style.height=H+'px');ci=-1;nextCol();
+  }
+  function nextCol(){
+    if(++ci>1)return newPage();col=page.querySelectorAll('.col')[ci];
+    while(cols.length){col.append(cols[0]);if(over()||used()>H*.8&&col.children.length>1){if(col.children.length==1&&over())console.error('float too tall');cols[0].remove();break}cols.shift()}
+  }
+  function points(el){const r=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;
+    while(t=w.nextNode()){if(t.parentElement.closest('math,.n'))continue;for(const m of t.data.matchAll(/\s+/g))r.push([t,m.index+m[0].length])}return r}
+  function split(el){
+    const total=points(el).length;let lo=1,hi=total-1,best=null;
+    const cut=k=>{const a=el.cloneNode(true),b=el.cloneNode(true);let p=points(a)[k];let r=document.createRange();r.setStart(p[0],p[1]);r.setEnd(a,a.childNodes.length);r.deleteContents();
+      p=points(b)[k];r=document.createRange();r.setStart(b,0);r.setEnd(p[0],p[1]);r.deleteContents();a.classList.add('cut');b.classList.add('cont');return[a,b]};
+    el.remove();
+    while(lo<=hi){const k=lo+hi>>1,[a,b]=cut(k);col.append(a);const ok=!over();a.remove();if(ok){best=k;lo=k+1}else hi=k-1}
+    if(best==null)return null;
+    const lh=parseFloat(getComputedStyle(src).lineHeight)||16;let [a,b]=cut(best);
+    col.append(a);if(a.offsetHeight<1.8*lineH(a)){a.remove();return null}
+    const h=a.offsetHeight;a.remove();col.append(b);const short=b.offsetHeight<1.8*lineH(b);b.remove();
+    if(short){do{best--;[a,b]=cut(best);col.append(a);var k=a.offsetHeight;a.remove()}while(best>2&&k>h-.5*lineH(src));if(k<1.8*12*PT)return null}
+    return[a,b]}
+  const lineH=e=>parseFloat(getComputedStyle(e).lineHeight);
+  const splittable=e=>e.matches('p,.li,.ref');
+  newPage();
+  for(const b0 of blocks){
+    if(b0.classList.contains('span'))continue;let b=b0.cloneNode(true);
+    if(b.classList.contains('wide')){wide.push(b);continue}
+    if(b.classList.contains('f')){col.append(b);if(used()<H*.02||false){continue}b.remove();
+      if(b.classList.contains('here')){col.append(b);if(!over())continue;b.remove()}cols.push(b);continue}
+    if(b.matches('h2,h3')){col.append(b);if(used()+(b.matches('h2')?58:32)*PT>H){b.remove();nextCol();col.append(b)}continue}
+    for(let g=0;g<9;g++){col.append(b);if(!over())break;
+      if(splittable(b)){const s=split(b);if(s){col.append(s[0]);b=s[1];nextCol();continue}}
+      b.remove();
+      const L=col.lastElementChild;let carry=L&&L.matches('h2,h3')?L:null;if(carry)carry.remove();nextCol();if(carry)col.append(carry)}
+  }
+  let g=0;while((cols.length||wide.length)&&g++<12){if(wide.length&&!cols.length)newPage();else nextCol()}
+  return n;
+}
+document.fonts.ready.then(()=>{
+  const n=build(0,0),B=document.querySelector('.body').clientHeight;
+  let lo=60,hi=B,best=B;while(hi-lo>4){const m=(lo+hi)/2;if(build(n,m)<=n){best=m;hi=m}else lo=m}
+  build(n,best);src.remove();document.title=document.title;document.body.dataset.pages=n;
+});
+</script></body></html>

@@ -111,6 +111,7 @@ public class ResearchRunCheck {
         var degraded = wait(workspace, run.start("Does exercise help adolescent depression?", "balanced").id, false);
         require("complete".equals(degraded.phase) && degraded.report == null && degraded.sources.size() == 12 && degraded.response.contains("10.5555/ex."), "Model failures still finish with a brief: " + degraded.response);
         require(degraded.retrievalSummary.contains("criteria screening unavailable"), "Screening fallback says why");
+        require(degraded.steps.get(1).detail.endsWith("criteria not applied"), "Step list shows the screening fallback");
 
         failing.add("research_gaps");
         run.startGaps(deep.id);

@@ -55,9 +55,12 @@ final class Citations {
 
     /** True when quote appears word for word (ignoring whitespace runs) in the paper's stored text. */
     static boolean quoteFound(String quote, Paper p) {
-        String q = normalize(quote);
-        return q.length() >= 12 && sourceText(p).toLowerCase(Locale.ROOT).contains(q.toLowerCase(Locale.ROOT));
+        String q = fold(quote);
+        return q.length() >= 12 && fold(sourceText(p)).contains(q);
     }
+
+    /** For matching only: models retype an en dash as a hyphen, so every dash and the minus sign compare equal. */
+    private static String fold(String s) { return normalize(s).replaceAll("[\\p{Pd}\u2212]", "-").toLowerCase(Locale.ROOT); }
 
     static String normalize(String s) { return safe(s).replace('\u2019', '\'').replace('\u201c', '"').replace('\u201d', '"').replaceAll("\\s+", " ").trim(); }
     static String safe(String s) { return s == null ? "" : s; }

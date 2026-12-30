@@ -1,0 +1,629 @@
+{
+ "runs": [
+  {
+   "key": "Q1",
+   "field": "Medicine",
+   "mode": "balanced",
+   "seconds": 293.7,
+   "marks": {
+    "gather:running": 0.0,
+    "gather:done": 211.5,
+    "screen:running": 211.5,
+    "screen:done": 222.3,
+    "extract:running": 222.3,
+    "extract:done": 242.2,
+    "report:running": 242.2,
+    "report:done": 293.7
+   },
+   "requests": 16,
+   "usd": 0.06582099999999999,
+   "phase": "complete",
+   "retrieved": 3439,
+   "screened": 50,
+   "included": 12,
+   "queries": 4,
+   "summary": "searched 4 queries (Does exercise reduce depressive symptoms in adolescents? | physical activity adolescent depression symptoms | exercise intervention teenage mental health | sports participation youth depressive disorders); 0 matching papers in your library; OpenAlex semantic search: 39 candidate papers; OpenAlex text search: scanned 1000 candidates across 10 pages; Semantic Scholar unavailable (HTTP 429); PubMed: 30 records; Europe PMC: 27 records; Screened 983 distinct candidates; results ordered by title/abstract/full-text relevance; OpenAlex semantic search: 45 candidate papers; Europe PMC: 28 records; Screened 957 distinct candidates; results ordered by title/abstract/full-text relevance; OpenAlex semantic search: 43 candidate papers; Europe PMC: 29 records; Screened 842 distinct candidates; results ordered by title/abstract/full-text relevance; Screened 921 distinct candidates; results ordered by title/abstract/full-text relevance; keyword screening only (unreadable screening answer) (criteria screening unavailable: Unexpected end-of-input: expected close marker for Object (start marker at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 59, column: 5])\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 60, column: 17]); selected 12 for source-grounded synthesis",
+   "sources": {
+    "semantic": [
+     39,
+     45,
+     43
+    ],
+    "text": [
+     1000
+    ],
+    "s2": [],
+    "pubmed": [
+     30
+    ],
+    "epmc": [
+     27,
+     28,
+     29
+    ]
+   },
+   "s2_unavailable": true,
+   "fulltexts": 0,
+   "cells": {
+    "failed": 9,
+    "verified": 78,
+    "missing": 21
+   },
+   "columns": {
+    "Question-specific": {
+     "failed": 5,
+     "verified": 36,
+     "missing": 7
+    },
+    "Abstract Focus": {
+     "verified": 12
+    },
+    "Conclusion": {
+     "verified": 10,
+     "missing": 1,
+     "failed": 1
+    },
+    "Key Contributions (with metrics)": {
+     "verified": 9,
+     "failed": 3
+    },
+    "Drawbacks / Gaps": {
+     "verified": 7,
+     "missing": 5
+    },
+    "Future Work": {
+     "verified": 4,
+     "missing": 8
+    }
+   },
+   "column_names": [
+    "Study Design and Setting",
+    "Participant Characteristics",
+    "Intervention Details",
+    "Depression Outcome Measures",
+    "Abstract Focus",
+    "Conclusion",
+    "Key Contributions (with metrics)",
+    "Drawbacks / Gaps",
+    "Future Work"
+   ],
+   "modes": {
+    "AI data extraction; quotes checked": 12
+   },
+   "quotes": 78,
+   "quotes_reconfirmed": 78,
+   "num_cells": 23,
+   "num_in_quote": 21,
+   "num_in_paper": 23,
+   "screening": "keyword",
+   "screening_reason": "Unexpected end-of-input: expected close marker for Object (start marker at [Source: REDACTED (`StreamReadFeature.INCLUDE",
+   "criteria": [],
+   "excluded": {},
+   "verdicts": {},
+   "report": true,
+   "sections": [
+    "Characteristics of Included Studies",
+    "Impact of Exercise on Adolescent Depressive Symptoms",
+    "Section unavailable",
+    "Synthesis",
+    "Implications and Limitations"
+   ],
+   "paragraphs": 9,
+   "prose_words": 939,
+   "refs": 12,
+   "prose_refs": 12,
+   "cites_per_paragraph": [
+    11,
+    8,
+    5,
+    4,
+    5,
+    5,
+    7,
+    5,
+    12
+   ],
+   "prose_numbers": 29,
+   "prose_numbers_supported": 29,
+   "unsupported": [],
+   "unavailable_reasons": [
+    "Part of this report could not be written: Unexpected end-of-input within/between Array entries\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCAT"
+   ],
+   "unavailable": 1,
+   "chart": 4,
+   "grid": 17,
+   "analysis": "Per-paper findings only; cross-paper analysis unavailable (unreadable analysis a",
+   "points": 42
+  },
+  {
+   "key": "Q1",
+   "field": "Medicine",
+   "mode": "fast",
+   "seconds": 37.7,
+   "marks": {
+    "gather:running": 0.0,
+    "gather:done": 37.7,
+    "report:done": 37.7
+   },
+   "requests": 0,
+   "usd": 0,
+   "phase": "complete",
+   "retrieved": 985,
+   "screened": 10,
+   "included": 10,
+   "queries": 1,
+   "summary": "0 matching papers in your library; OpenAlex semantic search: 39 candidate papers; OpenAlex text search: scanned 1000 candidates across 10 pages; Semantic Scholar unavailable (HTTP 429); PubMed: 30 records; Europe PMC: 27 records; Screened 985 distinct candidates; results ordered by title/abstract/full-text relevance; top 10 search results",
+   "sources": {
+    "semantic": [
+     39
+    ],
+    "text": [
+     1000
+    ],
+    "s2": [],
+    "pubmed": [
+     30
+    ],
+    "epmc": [
+     27
+    ]
+   },
+   "s2_unavailable": true
+  },
+  {
+   "key": "Q2",
+   "field": "Nutrition",
+   "mode": "balanced",
+   "seconds": 205.5,
+   "marks": {
+    "gather:running": 0.0,
+    "gather:done": 143.6,
+    "screen:running": 143.6,
+    "screen:done": 154.3,
+    "extract:running": 154.3,
+    "extract:done": 171.7,
+    "report:running": 171.7,
+    "report:done": 205.5
+   },
+   "requests": 17,
+   "usd": 0.05241724999999997,
+   "phase": "complete",
+   "retrieved": 2644,
+   "screened": 50,
+   "included": 12,
+   "queries": 4,
+   "summary": "searched 4 queries (Is intermittent fasting better than calorie restriction for weight loss in adults? | intermittent fasting versus calorie restriction weight loss adults | time restricted feeding caloric deficit obesity clinical trials | comparison intermittent fasting continuous energy restriction weight reduction); 0 matching papers in your library; OpenAlex semantic search: 41 candidate papers; OpenAlex text search: scanned 1000 candidates across 10 pages; Semantic Scholar unavailable (HTTP 429); PubMed: 30 records; Europe PMC: 28 records; Screened 982 distinct candidates; results ordered by title/abstract/full-text relevance; OpenAlex semantic search: 44 candidate papers; Europe PMC: 27 records; Screened 985 distinct candidates; results ordered by title/abstract/full-text relevance; OpenAlex semantic search: 49 candidate papers; PubMed: 16 records; Screened 976 distinct candidates; results ordered by title/abstract/full-text relevance; OpenAlex semantic search: 45 candidate papers; PubMed: 19 records; Screened 960 distinct candidates; results ordered by title/abstract/full-text relevance; AI screened 50 candidates against 5 criteria; selected 12 for source-grounded synthesis",
+   "sources": {
+    "semantic": [
+     41,
+     44,
+     49,
+     45
+    ],
+    "text": [
+     1000
+    ],
+    "s2": [],
+    "pubmed": [
+     30,
+     16,
+     19
+    ],
+    "epmc": [
+     28,
+     27
+    ]
+   },
+   "s2_unavailable": true,
+   "fulltexts": 0,
+   "cells": {
+    "missing": 43,
+    "verified": 59,
+    "failed": 6
+   },
+   "columns": {
+    "Question-specific": {
+     "missing": 21,
+     "verified": 26,
+     "failed": 1
+    },
+    "Abstract Focus": {
+     "missing": 1,
+     "verified": 11
+    },
+    "Conclusion": {
+     "missing": 2,
+     "verified": 10
+    },
+    "Key Contributions (with metrics)": {
+     "missing": 3,
+     "verified": 5,
+     "failed": 4
+    },
+    "Drawbacks / Gaps": {
+     "missing": 6,
+     "verified": 5,
+     "failed": 1
+    },
+    "Future Work": {
+     "missing": 10,
+     "verified": 2
+    }
+   },
+   "column_names": [
+    "Intervention Protocol",
+    "Participant Characteristics",
+    "Weight Loss Outcomes",
+    "Adherence and Attrition",
+    "Abstract Focus",
+    "Conclusion",
+    "Key Contributions (with metrics)",
+    "Drawbacks / Gaps",
+    "Future Work"
+   ],
+   "modes": {
+    "AI data extraction; quotes checked": 12
+   },
+   "quotes": 59,
+   "quotes_reconfirmed": 59,
+   "num_cells": 26,
+   "num_in_quote": 22,
+   "num_in_paper": 23,
+   "screening": "criteria",
+   "screening_reason": "",
+   "criteria": [
+    "Population: Does the study focus on an adult population (18+ years old)?",
+    "Intervention: Does the study include an intermittent fasting intervention?",
+    "Comparator: Does the study include a calorie restriction (continuous energy restriction) group as a comparator?",
+    "Outcome: Does the study report weight loss or body composition changes as an outcome?",
+    "Study Design: Is the study a randomized controlled trial (RCT) or a comparative clinical study?"
+   ],
+   "excluded": {
+    "included": 12,
+    "Population": 1,
+    "Comparator": 7,
+    "Report source limit": 19,
+    "Study Design": 9,
+    "Outcome": 2
+   },
+   "verdicts": {
+    "yes": 219,
+    "no": 26,
+    "maybe": 5
+   },
+   "report": true,
+   "sections": [
+    "Characteristics of Included Studies",
+    "Comparative Effectiveness of Intermittent Fasting and Calorie Restriction for Weight Loss",
+    "Mechanisms and Factors Influencing Weight Loss Outcomes",
+    "Synthesis",
+    "Implications and Limitations"
+   ],
+   "paragraphs": 12,
+   "prose_words": 1379,
+   "refs": 12,
+   "prose_refs": 11,
+   "cites_per_paragraph": [
+    10,
+    5,
+    4,
+    3,
+    4,
+    4,
+    3,
+    3,
+    4,
+    3,
+    7,
+    3
+   ],
+   "prose_numbers": 25,
+   "prose_numbers_supported": 25,
+   "unsupported": [],
+   "unavailable_reasons": [],
+   "unavailable": 0,
+   "chart": 2,
+   "grid": 11,
+   "analysis": "AI cross-paper analysis; every point cites supplied source DOIs",
+   "points": 14
+  },
+  {
+   "key": "Q2",
+   "field": "Nutrition",
+   "mode": "fast",
+   "seconds": 29.0,
+   "marks": {
+    "gather:running": 0.0,
+    "gather:done": 29.0,
+    "report:done": 29.0
+   },
+   "requests": 0,
+   "usd": 0,
+   "phase": "complete",
+   "retrieved": 982,
+   "screened": 10,
+   "included": 10,
+   "queries": 1,
+   "summary": "0 matching papers in your library; OpenAlex semantic search: 41 candidate papers; OpenAlex text search: scanned 1000 candidates across 10 pages; Semantic Scholar unavailable (HTTP 429); PubMed: 30 records; Europe PMC: 28 records; Screened 982 distinct candidates; results ordered by title/abstract/full-text relevance; top 10 search results",
+   "sources": {
+    "semantic": [
+     41
+    ],
+    "text": [
+     1000
+    ],
+    "s2": [],
+    "pubmed": [
+     30
+    ],
+    "epmc": [
+     28
+    ]
+   },
+   "s2_unavailable": true
+  },
+  {
+   "key": "Q3",
+   "field": "Machine learning",
+   "mode": "fast",
+   "seconds": 28.0,
+   "marks": {
+    "gather:running": 0.0,
+    "gather:done": 28.0,
+    "report:done": 28.0
+   },
+   "requests": 0,
+   "usd": 0,
+   "phase": "complete",
+   "retrieved": 1024,
+   "screened": 10,
+   "included": 10,
+   "queries": 1,
+   "summary": "0 matching papers in your library; OpenAlex semantic search: 49 candidate papers; OpenAlex text search: scanned 1000 candidates across 10 pages; Semantic Scholar unavailable (HTTP 429); PubMed: 30 records; Europe PMC: 29 records; Screened 1024 distinct candidates; results ordered by title/abstract/full-text relevance; top 10 search results",
+   "sources": {
+    "semantic": [
+     49
+    ],
+    "text": [
+     1000
+    ],
+    "s2": [],
+    "pubmed": [
+     30
+    ],
+    "epmc": [
+     29
+    ]
+   },
+   "s2_unavailable": true
+  },
+  {
+   "key": "Q4",
+   "field": "Environment",
+   "mode": "fast",
+   "seconds": 29.5,
+   "marks": {
+    "gather:running": 0.0,
+    "gather:done": 29.5,
+    "report:done": 29.5
+   },
+   "requests": 0,
+   "usd": 0,
+   "phase": "complete",
+   "retrieved": 1015,
+   "screened": 10,
+   "included": 10,
+   "queries": 1,
+   "summary": "0 matching papers in your library; OpenAlex semantic search: 46 candidate papers; OpenAlex text search: scanned 1000 candidates across 10 pages; Semantic Scholar unavailable (HTTP 429); PubMed: 30 records; Europe PMC: 29 records; Screened 1015 distinct candidates; results ordered by title/abstract/full-text relevance; top 10 search results",
+   "sources": {
+    "semantic": [
+     46
+    ],
+    "text": [
+     1000
+    ],
+    "s2": [],
+    "pubmed": [
+     30
+    ],
+    "epmc": [
+     29
+    ]
+   },
+   "s2_unavailable": true
+  },
+  {
+   "key": "Q5",
+   "field": "Education",
+   "mode": "fast",
+   "seconds": 33.1,
+   "marks": {
+    "gather:running": 0.0,
+    "gather:done": 33.1,
+    "report:done": 33.1
+   },
+   "requests": 0,
+   "usd": 0,
+   "phase": "complete",
+   "retrieved": 878,
+   "screened": 10,
+   "included": 10,
+   "queries": 1,
+   "summary": "0 matching papers in your library; OpenAlex semantic search: 43 candidate papers; OpenAlex text search: scanned 1000 candidates across 10 pages; Semantic Scholar: 40 records; PubMed: 25 records; Europe PMC: 29 records; Screened 878 distinct candidates; results ordered by title/abstract/full-text relevance; top 10 search results",
+   "sources": {
+    "semantic": [
+     43
+    ],
+    "text": [
+     1000
+    ],
+    "s2": [
+     40
+    ],
+    "pubmed": [
+     25
+    ],
+    "epmc": [
+     29
+    ]
+   },
+   "s2_unavailable": false
+  },
+  {
+   "key": "Q6",
+   "field": "Energy materials",
+   "mode": "fast",
+   "seconds": 30.6,
+   "marks": {
+    "gather:running": 0.0,
+    "gather:done": 30.6,
+    "report:done": 30.6
+   },
+   "requests": 0,
+   "usd": 0,
+   "phase": "complete",
+   "retrieved": 1018,
+   "screened": 10,
+   "included": 10,
+   "queries": 1,
+   "summary": "0 matching papers in your library; OpenAlex semantic search: 45 candidate papers; OpenAlex text search: scanned 1000 candidates across 10 pages; Semantic Scholar unavailable (HTTP 429); PubMed: 30 records; Europe PMC: 30 records; Screened 1018 distinct candidates; results ordered by title/abstract/full-text relevance; top 10 search results",
+   "sources": {
+    "semantic": [
+     45
+    ],
+    "text": [
+     1000
+    ],
+    "s2": [],
+    "pubmed": [
+     30
+    ],
+    "epmc": [
+     30
+    ]
+   },
+   "s2_unavailable": true
+  }
+ ],
+ "disrupted": [
+  {
+   "key": "Q1",
+   "field": null,
+   "mode": "balanced",
+   "seconds": null,
+   "marks": null,
+   "requests": null,
+   "usd": null,
+   "phase": "complete",
+   "retrieved": 3441,
+   "screened": 50,
+   "included": 12,
+   "queries": 4,
+   "summary": "searched 4 queries (Does exercise reduce depressive symptoms in adolescents? | physical activity adolescent depression symptoms | exercise intervention teenage mental health | sports participation youth depressive disorders); 0 matching papers in your library; OpenAlex semantic search: 39 candidate papers; OpenAlex text search: scanned 1000 candidates across 10 pages; Semantic Scholar unavailable (HTTP 429); PubMed: 30 records; Europe PMC: 27 records; Screened 985 distinct candidates; results ordered by title/abstract/full-text relevance; OpenAlex semantic search: 45 candidate papers; Europe PMC: 28 records; Screened 957 distinct candidates; results ordered by title/abstract/full-text relevance; OpenAlex semantic search: 43 candidate papers; Europe PMC: 29 records; Screened 841 distinct candidates; results ordered by title/abstract/full-text relevance; Screened 922 distinct candidates; results ordered by title/abstract/full-text relevance; keyword screening only (gemini-flash-latest unreachable: ConnectException) (criteria screening unavailable: gemini-flash-latest unreachable: ConnectException); selected 12 for source-grounded synthesis",
+   "sources": {
+    "semantic": [
+     39,
+     45,
+     43
+    ],
+    "text": [
+     1000
+    ],
+    "s2": [],
+    "pubmed": [
+     30
+    ],
+    "epmc": [
+     27,
+     28,
+     29
+    ]
+   },
+   "s2_unavailable": true,
+   "fulltexts": 0,
+   "cells": {
+    "excerpt": 8,
+    "missing": 34,
+    "verified": 14,
+    "failed": 4
+   },
+   "columns": {
+    "Abstract Focus": {
+     "excerpt": 8,
+     "verified": 4
+    },
+    "Conclusion": {
+     "missing": 8,
+     "verified": 4
+    },
+    "Key Contributions (with metrics)": {
+     "missing": 8,
+     "failed": 4
+    },
+    "Drawbacks / Gaps": {
+     "missing": 8,
+     "verified": 4
+    },
+    "Future Work": {
+     "missing": 10,
+     "verified": 2
+    }
+   },
+   "column_names": [
+    "Abstract Focus",
+    "Conclusion",
+    "Key Contributions (with metrics)",
+    "Drawbacks / Gaps",
+    "Future Work"
+   ],
+   "modes": {
+    "Source excerpts": 8,
+    "AI data extraction; quotes checked": 4
+   },
+   "quotes": 22,
+   "quotes_reconfirmed": 22,
+   "num_cells": 0,
+   "num_in_quote": 0,
+   "num_in_paper": 0,
+   "screening": "keyword",
+   "screening_reason": "gemini-flash-latest unreachable: ConnectException); selected 12 for source-grounded synthesis",
+   "criteria": [],
+   "excluded": {},
+   "verdicts": {},
+   "report": true,
+   "sections": [
+    "Characteristics of Included Studies",
+    "Section unavailable",
+    "Moderating Factors and Exercise Characteristics",
+    "Synthesis",
+    "Implications and Limitations"
+   ],
+   "paragraphs": 9,
+   "prose_words": 1097,
+   "refs": 12,
+   "prose_refs": 12,
+   "cites_per_paragraph": [
+    9,
+    3,
+    5,
+    4,
+    3,
+    3,
+    4,
+    5,
+    12
+   ],
+   "prose_numbers": 40,
+   "prose_numbers_supported": 40,
+   "unsupported": [],
+   "unavailable_reasons": [
+    "Part of this report could not be written: Gemini HTTP 503 (gemini-flash-latest)"
+   ],
+   "unavailable": 1,
+   "chart": 4,
+   "grid": 15,
+   "analysis": "Per-paper findings only; cross-paper analysis unavailable (unreadable analysis a",
+   "points": 22
+  }
+ ]
+}
